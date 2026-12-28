@@ -9,6 +9,7 @@ models:
 
       - name: sales_date
         tests:
+          - unique
           - not_null
 
       - name: revenue

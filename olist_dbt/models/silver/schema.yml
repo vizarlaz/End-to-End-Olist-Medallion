@@ -1,19 +1,36 @@
 version: 2
-
 models:
-
-  - name: silver_sales_clean
-
+  - name: silver_customers_clean
     columns:
-
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: silver_orders_clean
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('silver_customers_clean')
+              field: customer_id
+  - name: silver_products_clean
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: silver_sales_clean
+    columns:
       - name: order_id
         tests:
           - not_null
-
+          - relationships:
+              to: ref('silver_orders_clean')
+              field: order_id
       - name: customer_id
+        tests: [not_null]
+      - name: product_id
         tests:
-          - not_null
-
+          - relationships:
+              to: ref('silver_products_clean')
+              field: product_id
       - name: total_order_value
-        tests:
-          - not_null
+        tests: [not_null]
