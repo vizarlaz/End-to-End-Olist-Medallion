@@ -16,3 +16,4 @@ dbt_packages/
 data/raw/
 
 .DS_Store.venv-ingest/
+olist_dbt/.user.yml

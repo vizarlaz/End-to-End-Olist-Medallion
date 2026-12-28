@@ -560,3 +560,21 @@ Programmer focused on:
 # License
 
 This project is for educational and portfolio purposes.
+
+## Dataset
+
+Download the Brazilian E-Commerce Public Dataset by Olist from Kaggle:
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+Place these five files in `data/raw/`: olist_customers_dataset.csv,
+olist_orders_dataset.csv, olist_order_items_dataset.csv,
+olist_order_payments_dataset.csv, olist_products_dataset.csv.
+
+## Run locally
+
+1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD`.
+2. `docker compose up -d postgres`, then create database `olist_dw`
+   with schemas `bronze`, `silver`, `gold`.
+3. Load bronze (idempotent, safe to rerun):
+   `DB_HOST=localhost DB_PORT=5433 DB_USER=airflow DB_NAME=olist_dw DB_PASSWORD=$POSTGRES_PASSWORD PYTHONPATH=. python scripts/ingestion/ingest_bronze.py`
+4. Build silver and gold: `cd olist_dbt && dbt run --profiles-dir . && dbt test --profiles-dir .`
