@@ -1,6 +1,7 @@
+import os
 import sys
 
-sys.path.append('/opt/airflow')
+sys.path.append(os.getcwd())
 
 import pandas as pd
 from sqlalchemy import create_engine
@@ -10,7 +11,7 @@ from datetime import datetime
 import uuid
 
 from scripts.utils.logging_config import logger as logging
-from config import TABLE_CONFIG
+from scripts.ingestion.config import TABLE_CONFIG
 
 load_dotenv()
 
@@ -28,11 +29,10 @@ DATABASE_URL = (
     f"@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 )
 
-logging.info(f"DATABASE_URL = {DATABASE_URL}")
 
 engine = create_engine(DATABASE_URL)
 
-RAW_PATH = "/opt/airflow/data/raw/"
+RAW_PATH = os.getenv("RAW_PATH", "data/raw/")
 
 def ingest_table(table_name):
     try:
@@ -55,7 +55,7 @@ def ingest_table(table_name):
             name=config["table"],
             con=engine,
             schema="bronze",
-            if_exists="append",
+            if_exists="replace",
             index=False,
             method="multi"
         )

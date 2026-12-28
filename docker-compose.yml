@@ -7,7 +7,7 @@ services:
 
     environment:
       POSTGRES_USER: airflow
-      POSTGRES_PASSWORD: airflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: airflow
 
     ports:
@@ -37,6 +37,7 @@ services:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       AIRFLOW__CORE__PARALLELISM: 2
       AIRFLOW__CORE__DAG_CONCURRENCY: 2
       AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: 2
@@ -48,6 +49,7 @@ services:
       - ./scripts:/opt/airflow/scripts
       - ./sql:/opt/airflow/sql
       - ./data:/opt/airflow/data
+      - ./olist_dbt:/opt/airflow/olist_dbt
 
     ports:
       - "8080:8080"

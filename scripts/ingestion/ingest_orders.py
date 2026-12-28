@@ -9,7 +9,7 @@ import uuid
 load_dotenv()
 
 dbuser = os.getenv("DB_USER")
-dbpassword = os.getenv("DB_PASSWORD")
+dbpassword = os.getenv("POSTGRES_PASSWORD")
 dbhost = os.getenv("DB_HOST")
 dbport = os.getenv("DB_PORT")
 dbname = os.getenv("DB_NAME")

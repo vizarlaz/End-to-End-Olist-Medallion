@@ -15,4 +15,4 @@ dbt_packages/
 
 data/raw/
 
-.DS_Store
+.DS_Store.venv-ingest/

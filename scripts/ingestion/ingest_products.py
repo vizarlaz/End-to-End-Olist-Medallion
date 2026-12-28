@@ -8,7 +8,7 @@ import uuid
 load_dotenv()
 
 db_user_product = os.getenv("DB_USER")
-db_password_product = os.getenv("DB_PASSWORD")
+db_password_product = os.getenv("POSTGRES_PASSWORD")
 db_host_product = os.getenv("DB_HOST")
 db_port_product = os.getenv("DB_PORT")
 db_name_product = os.getenv("DB_NAME")
